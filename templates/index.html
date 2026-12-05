@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civic &amp; Emergency Triage Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header>
+    <h1>Context-Aware Civic &amp; Emergency Triage Assistant</h1>
+    <p class="banner" role="note"><strong>Safety:</strong> {{ disclaimer }}</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="quick-h" class="card">
+      <h2 id="quick-h">Quick test scenarios</h2>
+      <div class="quick" role="group" aria-label="Quick-fill scenarios">
+        <button type="button" class="btn alt" data-scenario="flood">Severe waterlogging</button>
+        <button type="button" class="btn alt" data-scenario="power">Power outage</button>
+        <button type="button" class="btn alt" data-scenario="medical">Urgent medical help</button>
+        <button type="button" class="btn alt" data-scenario="road">Road disruption</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="form-h" class="card">
+      <h2 id="form-h">Describe the situation</h2>
+      <form id="triage-form" novalidate>
+        <div class="field">
+          <label for="location_or_area">Location or area</label>
+          <input id="location_or_area" name="location_or_area" type="text" minlength="2" maxlength="100" required autocomplete="off" placeholder="e.g. T. Nagar, Chennai">
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="issue_type">Issue type</label>
+            <select id="issue_type" name="issue_type" required>
+              <option value="flooding">Flooding / waterlogging</option>
+              <option value="power_outage">Power outage</option>
+              <option value="road_traffic">Road / traffic disruption</option>
+              <option value="medical_safety">Medical / safety incident</option>
+              <option value="public_utility">Public utility issue</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="urgency_level">Urgency level</label>
+            <select id="urgency_level" name="urgency_level" required>
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="user_situation">Your situation</label>
+            <select id="user_situation" name="user_situation" required>
+              <option value="alone">Alone</option>
+              <option value="family">With family / children</option>
+              <option value="elderly">With elderly / disabled person</option>
+              <option value="student">Student</option>
+              <option value="commuter">Commuter / on the road</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="additional_details">Additional details <span class="hint">(max 500 characters)</span></label>
+          <textarea id="additional_details" name="additional_details" rows="4" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn" id="submit-btn">Get triage guidance</button>
+      </form>
+    </section>
+
+    <section id="results" class="card" aria-labelledby="res-h" tabindex="-1">
+      <h2 id="res-h">Triage result</h2>
+      <div id="status" aria-live="polite" aria-atomic="true">Results will appear here.</div>
+      <div id="output" hidden></div>
+    </section>
+  </main>
+
+  <footer><p>Emergency: <strong>112</strong> &middot; Ambulance 108 &middot; Fire 101 &middot; Police 100</p></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
